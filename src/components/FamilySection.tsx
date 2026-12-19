@@ -29,7 +29,7 @@ const FAMILY_MEMBERS: FamilyMember[] = [
   },
   {
     id: "well-wishers",
-    name: "Our Families, Friends & Well Wishers",
+    name: "Our Families,\nFriends & Well Wishers",
   },
 ];
 
@@ -105,10 +105,10 @@ function FamilyMedallion({
       </svg>
 
       {/* Member Name & Role */}
-      <div className="relative z-10 flex flex-col items-center px-6 pt-5 text-center">
+      <div className="relative z-10 flex flex-col items-center px-8 pt-5 text-center">
         {name ? (
           <>
-            <h3 className="font-serif text-lg sm:text-xl font-semibold text-[#49305F] leading-snug whitespace-pre-line">
+            <h3 className="font-serif text-[17px] sm:text-lg font-semibold text-[#49305F] leading-snug whitespace-pre-line">
               {name}
             </h3>
             {role && (

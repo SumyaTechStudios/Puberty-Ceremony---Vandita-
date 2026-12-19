@@ -27,7 +27,7 @@ export function GrandmotherInvitation() {
       <div className="relative z-10 mx-auto max-w-lg text-center">
         <h2 className="font-serif text-3xl sm:text-4xl italic font-semibold text-[#331E47] leading-snug">
           A Loving Invitation
-          <span className="block">from Grandmother</span>
+          <span className="block">from the Grandmother</span>
         </h2>
 
         <FloralDivider className="my-5" />
