@@ -34,14 +34,14 @@ export const metadata: Metadata = {
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL ?? "https://vandita-gokul-invitation.vercel.app"
   ),
-  title: "Vandita Gokul | Puberty Function Invitation — 22 December 2026",
+  title: "Vandita Gokul's Puberty Ceremony | 22 December 2026",
   description:
-    "With immense joy and blessings, N. Sudharma Devi warmly invites you and your family to celebrate the Puberty Function of her beloved granddaughter Vandita Gokul on 22 December 2026 at The Story's, Pollachi.",
+    "With immense joy and blessings, N. Sudharma Devi warmly invites you and your family to celebrate Vandita Gokul's Puberty Ceremony on 22 December 2026 (10:30 AM – 12:30 PM) at The Story's, Pollachi, followed by lunch.",
   keywords: [
     "Vandita Gokul",
+    "Puberty Ceremony",
     "Puberty Function",
     "Tamil Puberty Function",
-    "Manjal Neerattu Vizha",
     "N. Sudharma Devi",
     "A.N. Gokul",
     "Sruthilaya Gokul",
@@ -49,26 +49,18 @@ export const metadata: Metadata = {
     "22 December 2026",
   ],
   openGraph: {
-    title: "Puberty Function of Vandita Gokul — 22 December 2026",
+    title: "Vandita Gokul's Puberty Ceremony — 22 December 2026",
     description:
       "Warmly invited by N. Sudharma Devi (Grandmother of Vandita). Join us at The Story's, Pollachi from 10:30 AM – 12:30 PM, followed by lunch.",
     type: "website",
     locale: "en_IN",
-    images: [
-      {
-        url: "/images/venue-pollachi.jpg",
-        width: 1200,
-        height: 675,
-        alt: "Puberty Function of Vandita Gokul — The Story's, Pollachi",
-      },
-    ],
+    siteName: "Vandita Gokul's Puberty Ceremony",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Puberty Function of Vandita Gokul",
+    title: "Vandita Gokul's Puberty Ceremony",
     description:
-      "N. Sudharma Devi • 22 December 2026 • The Story's, Pollachi",
-    images: ["/images/venue-pollachi.jpg"],
+      "Invited by N. Sudharma Devi • 22 December 2026 • 10:30 AM – 12:30 PM • The Story's, Pollachi",
   },
 };
 

@@ -20,7 +20,7 @@ export default function InvitationPage() {
     const audio = new Audio("/audio/bg-song.mp3");
     audio.loop = true;
     audio.volume = 0.45;
-    audio.preload = "none";
+    audio.preload = "auto";
     audioRef.current = audio;
 
     const onPause = () => setIsMusicPlaying(false);
@@ -29,7 +29,42 @@ export default function InvitationPage() {
     audio.addEventListener("pause", onPause);
     audio.addEventListener("play", onPlay);
 
+    const removeGestureUnlock = () => {
+      window.removeEventListener("pointerdown", startOnFirstInteraction);
+      window.removeEventListener("keydown", startOnFirstInteraction);
+      window.removeEventListener("touchstart", startOnFirstInteraction);
+    };
+
+    const startOnFirstInteraction = () => {
+      if (audio.paused) {
+        audio
+          .play()
+          .then(() => removeGestureUnlock())
+          .catch(() => {});
+      } else {
+        removeGestureUnlock();
+      }
+    };
+
+    // Attempt immediate playback upon entering; if browser autoplay policy blocks it,
+    // unlock seamlessly on the visitor's very first tap/click/key anywhere.
+    audio
+      .play()
+      .then(() => removeGestureUnlock())
+      .catch(() => {
+        window.addEventListener("pointerdown", startOnFirstInteraction, {
+          passive: true,
+        });
+        window.addEventListener("keydown", startOnFirstInteraction, {
+          passive: true,
+        });
+        window.addEventListener("touchstart", startOnFirstInteraction, {
+          passive: true,
+        });
+      });
+
     return () => {
+      removeGestureUnlock();
       audio.removeEventListener("pause", onPause);
       audio.removeEventListener("play", onPlay);
       audio.pause();
