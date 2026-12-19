@@ -24,7 +24,7 @@ const FAMILY_MEMBERS: FamilyMember[] = [
   },
   {
     id: "mamas",
-    name: "S. Lalith Akshanth & R. Krithikk",
+    name: "S. Lalith Akshanth &\nR. Krithikk",
     role: "Mamas",
   },
   {
@@ -108,7 +108,7 @@ function FamilyMedallion({
       <div className="relative z-10 flex flex-col items-center px-6 pt-5 text-center">
         {name ? (
           <>
-            <h3 className="font-serif text-lg sm:text-xl font-semibold text-[#49305F] leading-snug">
+            <h3 className="font-serif text-lg sm:text-xl font-semibold text-[#49305F] leading-snug whitespace-pre-line">
               {name}
             </h3>
             {role && (

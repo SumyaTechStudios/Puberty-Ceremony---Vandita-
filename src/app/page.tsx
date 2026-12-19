@@ -17,17 +17,20 @@ export default function InvitationPage() {
   const ytIframeRef = useRef<HTMLIFrameElement | null>(null);
   const [isMusicPlaying, setIsMusicPlaying] = useState(false);
 
-  const sendYtCommand = (func: "playVideo" | "pauseVideo") => {
+  const sendYtCommand = (
+    func: "playVideo" | "pauseVideo" | "unMute" | "mute" | "setVolume",
+    args: unknown[] = []
+  ) => {
     const win = ytIframeRef.current?.contentWindow;
     if (!win) return;
-    win.postMessage(
-      JSON.stringify({ event: "command", func, args: "" }),
-      "*"
-    );
+    win.postMessage(JSON.stringify({ event: "command", func, args }), "*");
   };
 
   useEffect(() => {
-    const startMusic = () => {
+    const startMusicInstant = () => {
+      // Because the iframe pre-buffers muted on load, unMute + playVideo starts audio immediately (<100ms)
+      sendYtCommand("unMute");
+      sendYtCommand("setVolume", [100]);
       sendYtCommand("playVideo");
       setIsMusicPlaying(true);
     };
@@ -44,7 +47,7 @@ export default function InvitationPage() {
     };
 
     const startOnFirstInteraction = () => {
-      startMusic();
+      startMusicInstant();
       removeGestureUnlock();
     };
 
@@ -85,12 +88,16 @@ export default function InvitationPage() {
       sendYtCommand("pauseVideo");
       setIsMusicPlaying(false);
     } else {
+      sendYtCommand("unMute");
+      sendYtCommand("setVolume", [100]);
       sendYtCommand("playVideo");
       setIsMusicPlaying(true);
     }
   };
 
   const handleEnterCelebration = () => {
+    sendYtCommand("unMute");
+    sendYtCommand("setVolume", [100]);
     sendYtCommand("playVideo");
     setIsMusicPlaying(true);
     invitationRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -207,11 +214,11 @@ export default function InvitationPage() {
       </div>
 
       <div className="relative z-10">
-        {/* Hidden YouTube Background Music Player (https://www.youtube.com/shorts/_GvVulJ_q8A) */}
+        {/* Hidden YouTube Background Music Player (Muted Pre-buffer for Instant Unmute on Click) */}
         <iframe
           ref={ytIframeRef}
           title="Background Celebration Music"
-          src="https://www.youtube.com/embed/_GvVulJ_q8A?enablejsapi=1&loop=1&playlist=_GvVulJ_q8A&controls=0&playsinline=1"
+          src="https://www.youtube.com/embed/_GvVulJ_q8A?enablejsapi=1&autoplay=1&mute=1&loop=1&playlist=_GvVulJ_q8A&controls=0&playsinline=1"
           allow="autoplay; encrypted-media"
           className="pointer-events-none fixed h-0 w-0 opacity-0"
           aria-hidden="true"
