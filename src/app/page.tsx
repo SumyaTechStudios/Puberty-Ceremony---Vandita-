@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { Music, VolumeX } from "lucide-react";
 import { CinematicHero } from "@/components/CinematicHero";
 import { GrandmotherInvitation } from "@/components/GrandmotherInvitation";
@@ -63,8 +64,27 @@ export default function InvitationPage() {
         });
       });
 
+    const stopOnLeave = () => {
+      if (!audio.paused) {
+        audio.pause();
+      }
+    };
+
+    const onVisibilityChange = () => {
+      if (document.hidden) {
+        stopOnLeave();
+      }
+    };
+
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    window.addEventListener("pagehide", stopOnLeave);
+    window.addEventListener("beforeunload", stopOnLeave);
+
     return () => {
       removeGestureUnlock();
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+      window.removeEventListener("pagehide", stopOnLeave);
+      window.removeEventListener("beforeunload", stopOnLeave);
       audio.removeEventListener("pause", onPause);
       audio.removeEventListener("play", onPlay);
       audio.pause();
@@ -105,28 +125,41 @@ export default function InvitationPage() {
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#FAF6EF]"
       >
-        {/* Desktop / Tablet: Full 16:9 floral arch frame */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
+        {/* Desktop / Tablet: Preloaded AVIF/WebP 16:9 floral arch frame */}
+        <Image
           src="/images/floral-frame-bg.jpg"
           alt=""
-          className="hidden md:block h-full w-full object-cover object-center"
+          fill
+          priority
+          quality={80}
+          sizes="100vw"
+          className="hidden md:block object-cover object-center"
         />
 
-        {/* Mobile: Top & Bottom cropped floral arch + hanging lamps + lotus uruli so borders never crop away */}
+        {/* Mobile: Top & Bottom cropped floral arch + hanging lamps + lotus uruli */}
         <div className="md:hidden relative h-full w-full bg-gradient-to-b from-[#FAF5EC] via-[#FFFDF8] to-[#F3EDF8]">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/images/floral-frame-bg.jpg"
-            alt=""
-            className="absolute top-0 inset-x-0 h-40 w-full object-cover object-top opacity-95"
-          />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/images/floral-frame-bg.jpg"
-            alt=""
-            className="absolute bottom-0 inset-x-0 h-36 w-full object-cover object-bottom opacity-95"
-          />
+          <div className="absolute top-0 inset-x-0 h-40">
+            <Image
+              src="/images/floral-frame-bg.jpg"
+              alt=""
+              fill
+              priority
+              quality={75}
+              sizes="100vw"
+              className="object-cover object-top opacity-95"
+            />
+          </div>
+          <div className="absolute bottom-0 inset-x-0 h-36">
+            <Image
+              src="/images/floral-frame-bg.jpg"
+              alt=""
+              fill
+              priority
+              quality={75}
+              sizes="100vw"
+              className="object-cover object-bottom opacity-95"
+            />
+          </div>
         </div>
       </div>
 

@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { MapPin } from "lucide-react";
 import { EVENT_INFO } from "@/lib/event-data";
 import { FloralDivider } from "./BotanicalMotifs";
@@ -28,13 +29,14 @@ export function VenueSection() {
       <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-6 lg:gap-8">
         {/* Left: Venue Photograph (1:1 natural aspect ratio, uncropped) */}
         <div className="lg:col-span-5 flex justify-center">
-          <div className="w-full max-w-[420px] aspect-square overflow-hidden rounded-xl border border-[#C7A76A]/55 bg-[#FAF5EC] shadow-sm">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+          <div className="relative w-full max-w-[420px] aspect-square overflow-hidden rounded-xl border border-[#C7A76A]/55 bg-[#FAF5EC] shadow-sm">
+            <Image
               src="/images/venue-pollachi.jpg"
               alt="The Story's, Pollachi — Celebration Venue"
-              loading="lazy"
-              className="h-full w-full object-cover object-bottom transition-transform duration-700 hover:scale-[1.03]"
+              fill
+              quality={82}
+              sizes="(max-width: 640px) 92vw, 420px"
+              className="object-cover object-bottom transition-transform duration-700 hover:scale-[1.03]"
             />
           </div>
         </div>

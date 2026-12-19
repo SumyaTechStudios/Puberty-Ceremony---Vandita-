@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { ArrowUp } from "lucide-react";
 import { FloralDivider } from "./BotanicalMotifs";
 
@@ -81,11 +82,13 @@ export function ClosingSection({ onBackToTop }: { onBackToTop: () => void }) {
           <div className="relative w-64 sm:w-72">
             <div className="overflow-hidden rounded-t-[160px] rounded-b-2xl border-[3px] border-[#C7A76A] bg-[#FAF5EC] p-2 shadow-[0_20px_48px_rgba(73,48,95,0.18)]">
               <div className="overflow-hidden rounded-t-[150px] rounded-b-xl border border-[#C7A76A]/65">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+                <Image
                   src="/images/vandita-girl.jpg"
                   alt="Vandita Gokul"
-                  loading="lazy"
+                  width={576}
+                  height={700}
+                  quality={80}
+                  sizes="(max-width: 640px) 256px, 288px"
                   className="h-auto w-full object-cover"
                 />
               </div>

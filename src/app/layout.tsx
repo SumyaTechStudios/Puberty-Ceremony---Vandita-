@@ -32,7 +32,8 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ?? "https://vandita-gokul-invitation.vercel.app"
+    process.env.NEXT_PUBLIC_SITE_URL ??
+      "https://vandita-gokul-puberty-ceremony.vercel.app"
   ),
   title: "Vandita Gokul's Puberty Ceremony | 22 December 2026",
   description:
@@ -52,15 +53,25 @@ export const metadata: Metadata = {
     title: "Vandita Gokul's Puberty Ceremony — 22 December 2026",
     description:
       "Warmly invited by N. Sudharma Devi (Grandmother of Vandita). Join us at The Story's, Pollachi from 10:30 AM – 12:30 PM, followed by lunch.",
+    url: "https://vandita-gokul-puberty-ceremony.vercel.app/",
     type: "website",
     locale: "en_IN",
     siteName: "Vandita Gokul's Puberty Ceremony",
+    images: [
+      {
+        url: "/images/og-share.jpg",
+        width: 500,
+        height: 580,
+        alt: "Vandita Gokul's Puberty Ceremony — 22 December 2026",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Vandita Gokul's Puberty Ceremony",
     description:
       "Invited by N. Sudharma Devi • 22 December 2026 • 10:30 AM – 12:30 PM • The Story's, Pollachi",
+    images: ["/images/og-share.jpg"],
   },
 };
 

@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { Calendar, ChevronDown, MapPin } from "lucide-react";
 import { FloatingPetals } from "./FloatingPetals";
@@ -45,10 +46,14 @@ export function CinematicHero({ onEnter }: CinematicHeroProps) {
               {/* Scalloped Gold Temple-Arch Frame */}
               <div className="relative overflow-hidden rounded-t-[200px] rounded-b-2xl border-[3px] border-[#C7A76A] bg-[#FAF5EC] p-2 shadow-[0_24px_60px_rgba(20,10,30,0.48)]">
                 <div className="overflow-hidden rounded-t-[190px] rounded-b-xl border border-[#C7A76A]/65">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                  <Image
                     src="/images/vandita-girl.jpg"
                     alt="Vandita Gokul in aqua and purple silk half-saree with jasmine braid"
+                    width={840}
+                    height={1024}
+                    priority
+                    quality={82}
+                    sizes="(max-width: 640px) 270px, (max-width: 1024px) 380px, 420px"
                     className="h-auto w-full object-cover"
                   />
                 </div>
