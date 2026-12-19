@@ -31,9 +31,9 @@ export default function InvitationPage() {
     audio.addEventListener("play", onPlay);
 
     const removeGestureUnlock = () => {
-      window.removeEventListener("pointerdown", startOnFirstInteraction);
-      window.removeEventListener("keydown", startOnFirstInteraction);
-      window.removeEventListener("touchstart", startOnFirstInteraction);
+      window.removeEventListener("click", startOnFirstInteraction, true);
+      window.removeEventListener("touchend", startOnFirstInteraction, true);
+      window.removeEventListener("keydown", startOnFirstInteraction, true);
     };
 
     const startOnFirstInteraction = () => {
@@ -47,19 +47,22 @@ export default function InvitationPage() {
       }
     };
 
-    // Attempt immediate playback upon entering; if browser autoplay policy blocks it,
-    // unlock seamlessly on the visitor's very first tap/click/key anywhere.
+    // Attempt immediate playback upon entering; if browser autoplay policy blocks sound
+    // before a user gesture, unlock on the very first valid activation event (click/touchend/keydown).
     audio
       .play()
       .then(() => removeGestureUnlock())
       .catch(() => {
-        window.addEventListener("pointerdown", startOnFirstInteraction, {
+        window.addEventListener("click", startOnFirstInteraction, {
+          capture: true,
+          passive: true,
+        });
+        window.addEventListener("touchend", startOnFirstInteraction, {
+          capture: true,
           passive: true,
         });
         window.addEventListener("keydown", startOnFirstInteraction, {
-          passive: true,
-        });
-        window.addEventListener("touchstart", startOnFirstInteraction, {
+          capture: true,
           passive: true,
         });
       });

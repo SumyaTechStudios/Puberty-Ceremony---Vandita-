@@ -119,7 +119,7 @@ export function ClosingSection({ onBackToTop }: { onBackToTop: () => void }) {
             href="https://www.instagram.com/sumya.tech.studios/"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[#241435] hover:text-[#6B4A99]"
+            className="text-[#241435] hover:text-[#6B4A99] underline decoration-[#C7A76A] underline-offset-4"
           >
             Instagram : Sumya.tech.studios
           </a>
