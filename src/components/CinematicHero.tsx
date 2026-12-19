@@ -16,8 +16,22 @@ export function CinematicHero({ onEnter }: CinematicHeroProps) {
     <section
       id="top"
       aria-label="Cinematic Opening"
-      className="relative flex min-h-dvh w-full items-center justify-center overflow-hidden bg-transparent text-[#49305F]"
+      className="relative flex min-h-dvh w-full items-center justify-center overflow-hidden bg-[#261A33] text-[#49305F]"
     >
+      {/* Realistic Traditional South Indian Courtyard & Floral Arch Background (Preloaded AVIF/WebP) */}
+      <div aria-hidden="true" className="absolute inset-0">
+        <Image
+          src="/images/hero-entrance.jpg"
+          alt="Traditional South Indian floral arch entrance with hanging jasmine and brass lamps"
+          fill
+          priority
+          quality={80}
+          sizes="100vw"
+          className="object-cover object-center"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#1E1228]/20 via-transparent to-[#1E1228]/40" />
+      </div>
+
       {/* Floating flower petals */}
       <FloatingPetals />
 
