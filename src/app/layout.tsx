@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   ),
   title: "Vandita Gokul's Puberty Ceremony | 22 December 2026",
   description:
-    "With immense joy and blessings, N. Sudharma Devi warmly invites you and your family to celebrate Vandita Gokul's Puberty Ceremony on 22 December 2026 (10:30 AM – 12:30 PM) at The Story's, Pollachi, followed by lunch.",
+    "Invite from Mrs Sudharma Devi to her grand daughter's puberty ceremony — 22 December 2026 (10:30 AM – 12:30 PM) at The Story's, Pollachi, followed by lunch.",
   keywords: [
     "Vandita Gokul",
     "Puberty Ceremony",
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Vandita Gokul's Puberty Ceremony — 22 December 2026",
     description:
-      "Warmly invited by N. Sudharma Devi (Grandmother of Vandita). Join us at The Story's, Pollachi from 10:30 AM – 12:30 PM, followed by lunch.",
+      "Invite from Mrs Sudharma Devi to her grand daughter's puberty ceremony. Join us at The Story's, Pollachi from 10:30 AM – 12:30 PM, followed by lunch.",
     url: "https://vandita-gokul-puberty-ceremony.vercel.app/",
     type: "website",
     locale: "en_IN",
@@ -73,7 +73,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Vandita Gokul's Puberty Ceremony",
     description:
-      "Invited by N. Sudharma Devi • 22 December 2026 • 10:30 AM – 12:30 PM • The Story's, Pollachi",
+      "Invite from Mrs Sudharma Devi to her grand daughter's puberty ceremony • 22 December 2026 • The Story's, Pollachi",
     images: [
       "https://vandita-gokul-puberty-ceremony.vercel.app/images/og-share.jpg",
     ],

@@ -96,44 +96,6 @@ export function ClosingSection({ onBackToTop }: { onBackToTop: () => void }) {
           </div>
         </div>
       </div>
-
-      {/* Studio Credit Bar */}
-      <div className="mx-auto mt-10 max-w-[1200px] border-t border-[#C7A76A]/65 pt-6 text-center text-xs sm:text-sm text-[#241435]">
-        <p className="font-serif text-base sm:text-lg font-semibold text-[#241435]">
-          Invite made with love by :{" "}
-          <span className="font-bold">Sumya Tech Studios</span>
-        </p>
-        <div className="mt-2.5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs sm:text-sm font-semibold tracking-wide text-[#241435]">
-          <a
-            href="https://www.sumyatechstudios.in/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-[#241435] hover:text-[#6B4A99] underline decoration-[#C7A76A] underline-offset-4"
-          >
-            https://www.sumyatechstudios.in/
-          </a>
-          <span aria-hidden="true" className="hidden sm:inline text-[#C7A76A]">
-            ✦
-          </span>
-          <a
-            href="https://www.instagram.com/sumya.tech.studios/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-[#241435] hover:text-[#6B4A99] underline decoration-[#C7A76A] underline-offset-4"
-          >
-            Instagram : Sumya.tech.studios
-          </a>
-          <span aria-hidden="true" className="hidden sm:inline text-[#C7A76A]">
-            ✦
-          </span>
-          <a
-            href="tel:+917867896369"
-            className="text-[#241435] hover:text-[#6B4A99]"
-          >
-            Contact : +91 7867896369
-          </a>
-        </div>
-      </div>
     </footer>
   );
 }
