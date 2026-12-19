@@ -50,7 +50,8 @@ export function GrandmotherInvitation() {
           </p>
           <p>
             As she steps into a new chapter, we would be delighted to have your
-            presence, blessings and love make this occasion even more memorable.
+            presence, blessings, and love to make this occasion even more
+            memorable.
           </p>
           <p>Your presence will mean the world to our family.</p>
         </div>

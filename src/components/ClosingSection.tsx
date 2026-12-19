@@ -43,8 +43,8 @@ export function ClosingSection({ onBackToTop }: { onBackToTop: () => void }) {
               </h2>
 
               <p className="mt-3 max-w-[260px] sm:max-w-md font-serif italic text-xs sm:text-base text-[#49305F]/88 leading-relaxed">
-                We eagerly await your presence to share the joy, love and
-                blessings on this special day.
+                We eagerly await your presence to share the joy, love, and
+                blessings of this special day.
               </p>
 
               <FloralDivider className="my-4 sm:my-5" />

@@ -134,21 +134,27 @@ export function CinematicHero({ onEnter }: CinematicHeroProps) {
             </div>
 
             {/* Enter Celebration Pill Button */}
-            <div className="mt-5 flex items-center gap-3">
-              <span aria-hidden="true" className="text-sm text-[#C7A76A] drop-shadow">
-                ✦
-              </span>
-              <button
-                type="button"
-                onClick={onEnter}
-                className="group inline-flex items-center gap-2.5 rounded-full border-2 border-[#C7A76A] bg-[#49305F] px-8 py-3.5 text-xs font-semibold uppercase tracking-[0.22em] text-[#FFFDF8] shadow-[0_12px_32px_rgba(20,10,30,0.45)] transition-all duration-300 hover:bg-[#6B4A99] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A9E3E9]"
-              >
-                <span>Enter the Celebration</span>
-                <ChevronDown className="h-4 w-4 text-[#C8EAF2] transition-transform duration-300 group-hover:translate-y-0.5" />
-              </button>
-              <span aria-hidden="true" className="text-sm text-[#C7A76A] drop-shadow">
-                ✦
-              </span>
+            <div className="mt-5 flex flex-col items-center gap-3">
+              <div className="flex items-center gap-3">
+                <span aria-hidden="true" className="text-sm text-[#C7A76A] drop-shadow">
+                  ✦
+                </span>
+                <button
+                  type="button"
+                  onClick={onEnter}
+                  className="group inline-flex items-center gap-2.5 rounded-full border-2 border-[#C7A76A] bg-[#49305F] px-8 py-3.5 text-xs font-semibold uppercase tracking-[0.22em] text-[#FFFDF8] shadow-[0_12px_32px_rgba(20,10,30,0.45)] transition-all duration-300 hover:bg-[#6B4A99] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A9E3E9]"
+                >
+                  <span>Click Here</span>
+                  <ChevronDown className="h-4 w-4 text-[#C8EAF2] transition-transform duration-300 group-hover:translate-y-0.5" />
+                </button>
+                <span aria-hidden="true" className="text-sm text-[#C7A76A] drop-shadow">
+                  ✦
+                </span>
+              </div>
+
+              <p className="inline-block rounded-full border border-[#C7A76A]/70 bg-[#FFFDF8]/95 px-5 py-1.5 font-serif italic text-sm sm:text-base font-medium text-[#49305F] shadow-[0_8px_22px_rgba(20,10,30,0.28)]">
+                A loving invitation from Mrs. Sudharma Devi
+              </p>
             </div>
           </motion.div>
         </div>
