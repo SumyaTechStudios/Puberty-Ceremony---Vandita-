@@ -14,21 +14,28 @@ import { ClosingSection } from "@/components/ClosingSection";
 
 export default function InvitationPage() {
   const invitationRef = useRef<HTMLDivElement | null>(null);
-  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const ytIframeRef = useRef<HTMLIFrameElement | null>(null);
   const [isMusicPlaying, setIsMusicPlaying] = useState(false);
 
+  const sendYtCommand = (func: "playVideo" | "pauseVideo") => {
+    const win = ytIframeRef.current?.contentWindow;
+    if (!win) return;
+    win.postMessage(
+      JSON.stringify({ event: "command", func, args: "" }),
+      "*"
+    );
+  };
+
   useEffect(() => {
-    const audio = new Audio("/audio/bg-song.mp3");
-    audio.loop = true;
-    audio.volume = 0.45;
-    audio.preload = "auto";
-    audioRef.current = audio;
+    const startMusic = () => {
+      sendYtCommand("playVideo");
+      setIsMusicPlaying(true);
+    };
 
-    const onPause = () => setIsMusicPlaying(false);
-    const onPlay = () => setIsMusicPlaying(true);
-
-    audio.addEventListener("pause", onPause);
-    audio.addEventListener("play", onPlay);
+    const stopMusic = () => {
+      sendYtCommand("pauseVideo");
+      setIsMusicPlaying(false);
+    };
 
     const removeGestureUnlock = () => {
       window.removeEventListener("click", startOnFirstInteraction, true);
@@ -37,83 +44,55 @@ export default function InvitationPage() {
     };
 
     const startOnFirstInteraction = () => {
-      if (audio.paused) {
-        audio
-          .play()
-          .then(() => removeGestureUnlock())
-          .catch(() => {});
-      } else {
-        removeGestureUnlock();
-      }
+      startMusic();
+      removeGestureUnlock();
     };
 
-    // Attempt immediate playback upon entering; if browser autoplay policy blocks sound
-    // before a user gesture, unlock on the very first valid activation event (click/touchend/keydown).
-    audio
-      .play()
-      .then(() => removeGestureUnlock())
-      .catch(() => {
-        window.addEventListener("click", startOnFirstInteraction, {
-          capture: true,
-          passive: true,
-        });
-        window.addEventListener("touchend", startOnFirstInteraction, {
-          capture: true,
-          passive: true,
-        });
-        window.addEventListener("keydown", startOnFirstInteraction, {
-          capture: true,
-          passive: true,
-        });
-      });
-
-    const stopOnLeave = () => {
-      if (!audio.paused) {
-        audio.pause();
-      }
-    };
+    window.addEventListener("click", startOnFirstInteraction, {
+      capture: true,
+      passive: true,
+    });
+    window.addEventListener("touchend", startOnFirstInteraction, {
+      capture: true,
+      passive: true,
+    });
+    window.addEventListener("keydown", startOnFirstInteraction, {
+      capture: true,
+      passive: true,
+    });
 
     const onVisibilityChange = () => {
       if (document.hidden) {
-        stopOnLeave();
+        stopMusic();
       }
     };
 
     document.addEventListener("visibilitychange", onVisibilityChange);
-    window.addEventListener("pagehide", stopOnLeave);
-    window.addEventListener("beforeunload", stopOnLeave);
+    window.addEventListener("pagehide", stopMusic);
+    window.addEventListener("beforeunload", stopMusic);
 
     return () => {
       removeGestureUnlock();
       document.removeEventListener("visibilitychange", onVisibilityChange);
-      window.removeEventListener("pagehide", stopOnLeave);
-      window.removeEventListener("beforeunload", stopOnLeave);
-      audio.removeEventListener("pause", onPause);
-      audio.removeEventListener("play", onPlay);
-      audio.pause();
-      audioRef.current = null;
+      window.removeEventListener("pagehide", stopMusic);
+      window.removeEventListener("beforeunload", stopMusic);
+      stopMusic();
     };
   }, []);
 
-  const toggleMusic = async () => {
-    const audio = audioRef.current;
-    if (!audio) return;
+  const toggleMusic = () => {
     if (isMusicPlaying) {
-      audio.pause();
+      sendYtCommand("pauseVideo");
+      setIsMusicPlaying(false);
     } else {
-      try {
-        await audio.play();
-      } catch {
-        setIsMusicPlaying(false);
-      }
+      sendYtCommand("playVideo");
+      setIsMusicPlaying(true);
     }
   };
 
   const handleEnterCelebration = () => {
-    const audio = audioRef.current;
-    if (audio && audio.paused) {
-      audio.play().catch(() => {});
-    }
+    sendYtCommand("playVideo");
+    setIsMusicPlaying(true);
     invitationRef.current?.scrollIntoView({ behavior: "smooth" });
   };
 
@@ -228,6 +207,17 @@ export default function InvitationPage() {
       </div>
 
       <div className="relative z-10">
+        {/* Hidden YouTube Background Music Player (https://www.youtube.com/shorts/_GvVulJ_q8A) */}
+        <iframe
+          ref={ytIframeRef}
+          title="Background Celebration Music"
+          src="https://www.youtube.com/embed/_GvVulJ_q8A?enablejsapi=1&loop=1&playlist=_GvVulJ_q8A&controls=0&playsinline=1"
+          allow="autoplay; encrypted-media"
+          className="pointer-events-none fixed h-0 w-0 opacity-0"
+          aria-hidden="true"
+          tabIndex={-1}
+        />
+
         {/* Floating Gold-Bordered Music Toggle (No Navbar) */}
         <div className="fixed top-4 right-4 sm:top-6 sm:right-6 z-50">
           <button

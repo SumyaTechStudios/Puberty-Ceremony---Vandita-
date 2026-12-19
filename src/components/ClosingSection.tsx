@@ -53,7 +53,7 @@ export function ClosingSection({ onBackToTop }: { onBackToTop: () => void }) {
                 With love,
               </p>
               <p className="font-script text-3xl sm:text-5xl text-[#49305F] mt-1 leading-none">
-                The Gokul Family
+                Gokul &amp; Family
               </p>
             </div>
           </div>

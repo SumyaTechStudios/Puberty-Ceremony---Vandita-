@@ -266,7 +266,7 @@ export function CountdownTimer() {
           id="countdown-heading"
           className="mt-2 font-serif text-3xl sm:text-5xl italic font-semibold text-[#49305F]"
         >
-          Counting Down to a Beautiful Day
+          Counting Down to the Beautiful Day
         </h2>
         <FloralDivider className="my-5" />
 

@@ -133,8 +133,19 @@ export function CinematicHero({ onEnter }: CinematicHeroProps) {
               </div>
             </div>
 
-            {/* Enter Celebration Pill Button */}
-            <div className="mt-5 flex flex-col items-center gap-3">
+            {/* Blessing & Grandmother Line Above Click Here */}
+            <div className="mt-5 flex flex-col items-center gap-4">
+              <p className="inline-block max-w-xl rounded-2xl sm:rounded-full border border-[#C7A76A] bg-[#FFFDF8]/97 px-6 py-2.5 text-center font-serif text-sm sm:text-base font-semibold tracking-wide text-[#2B193D] shadow-[0_8px_24px_rgba(20,10,30,0.32)]">
+                With the divine blessings of{" "}
+                <span className="font-bold text-[#49305F]">
+                  Mr. A. Nagasubramaniam
+                </span>
+                , a loving invitation from{" "}
+                <span className="font-bold text-[#49305F]">
+                  Mrs. Sudharma Devi
+                </span>
+              </p>
+
               <div className="flex items-center gap-3">
                 <span aria-hidden="true" className="text-sm text-[#C7A76A] drop-shadow">
                   ✦
@@ -151,10 +162,6 @@ export function CinematicHero({ onEnter }: CinematicHeroProps) {
                   ✦
                 </span>
               </div>
-
-              <p className="inline-block rounded-full border border-[#C7A76A]/70 bg-[#FFFDF8]/95 px-5 py-1.5 font-serif italic text-sm sm:text-base font-medium text-[#49305F] shadow-[0_8px_22px_rgba(20,10,30,0.28)]">
-                A loving invitation from Mrs. Sudharma Devi
-              </p>
             </div>
           </motion.div>
         </div>

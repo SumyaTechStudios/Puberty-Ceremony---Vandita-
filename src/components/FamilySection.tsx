@@ -6,33 +6,45 @@ import { EVENT_INFO } from "@/lib/event-data";
 import { CornerFloral, FloralDivider } from "./BotanicalMotifs";
 
 interface FamilyMember {
-  name: string;
-  role: string;
+  id: string;
+  name?: string;
+  role?: string;
 }
 
 const FAMILY_MEMBERS: FamilyMember[] = [
   {
+    id: "grandmother",
     name: EVENT_INFO.hostName,
     role: "Grandmother",
   },
   {
-    name: EVENT_INFO.fatherName,
-    role: EVENT_INFO.fatherRole,
+    id: "parents",
+    name: `${EVENT_INFO.fatherName} & ${EVENT_INFO.motherName}`,
+    role: "Parents",
   },
   {
-    name: EVENT_INFO.motherName,
-    role: EVENT_INFO.motherRole,
+    id: "mamas",
+    name: "S. Lalith Akshanth & R. Krithikk",
+    role: "Mamas",
+  },
+  {
+    id: "well-wishers",
+    name: "Our Families, Friends & Well Wishers",
   },
 ];
 
-function FamilyMedallion({ name, role, index }: FamilyMember & { index: number }) {
+function FamilyMedallion({
+  name,
+  role,
+  index,
+}: FamilyMember & { index: number }) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.65, delay: index * 0.1 }}
-      className="relative mx-auto flex h-56 w-64 sm:h-60 sm:w-72 items-center justify-center"
+      className="relative mx-auto flex h-56 w-64 sm:h-60 sm:w-full max-w-[260px] items-center justify-center"
     >
       {/* Ornate Scalloped Gold-Bordered Medallion SVG */}
       <svg
@@ -94,12 +106,20 @@ function FamilyMedallion({ name, role, index }: FamilyMember & { index: number }
 
       {/* Member Name & Role */}
       <div className="relative z-10 flex flex-col items-center px-6 pt-5 text-center">
-        <h3 className="font-serif text-xl sm:text-2xl font-semibold text-[#49305F] leading-snug">
-          {name}
-        </h3>
-        <p className="mt-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#49305F]/80">
-          {role}
-        </p>
+        {name ? (
+          <>
+            <h3 className="font-serif text-lg sm:text-xl font-semibold text-[#49305F] leading-snug">
+              {name}
+            </h3>
+            {role && (
+              <p className="mt-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#49305F]/80">
+                {role}
+              </p>
+            )}
+          </>
+        ) : (
+          <div className="h-10" aria-hidden="true" />
+        )}
         <div className="mt-3 flex items-center gap-2">
           <span className="h-[1px] w-6 bg-[#C7A76A]/65" />
           <span className="h-1.5 w-1.5 rotate-45 bg-[#C7A76A]" />
@@ -115,7 +135,7 @@ export function FamilySection() {
     <section
       id="family"
       aria-labelledby="family-heading"
-      className="relative overflow-hidden rounded-2xl border border-[#C7A76A]/55 bg-gradient-to-br from-[#F4ECF8] via-[#FFFDF8] to-[#E8F4F8] px-6 py-12 sm:px-12 sm:py-16 text-center shadow-[0_16px_44px_rgba(73,48,95,0.08)]"
+      className="relative overflow-hidden rounded-2xl border border-[#C7A76A]/55 bg-gradient-to-br from-[#F4ECF8] via-[#FFFDF8] to-[#E8F4F8] px-6 py-12 sm:px-10 sm:py-16 text-center shadow-[0_16px_44px_rgba(73,48,95,0.08)]"
     >
       <div
         aria-hidden="true"
@@ -126,7 +146,7 @@ export function FamilySection() {
       <CornerFloral position="bottom-left" />
       <CornerFloral position="bottom-right" />
 
-      <div className="relative z-10 mx-auto max-w-5xl">
+      <div className="relative z-10 mx-auto max-w-6xl">
         <h2
           id="family-heading"
           className="font-serif text-2xl sm:text-3xl italic font-medium text-[#49305F]"
@@ -139,10 +159,11 @@ export function FamilySection() {
 
         <FloralDivider className="my-6" />
 
-        <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 items-center">
+        <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-center">
           {FAMILY_MEMBERS.map((member, idx) => (
             <FamilyMedallion
-              key={member.name}
+              key={member.id}
+              id={member.id}
               name={member.name}
               role={member.role}
               index={idx}
