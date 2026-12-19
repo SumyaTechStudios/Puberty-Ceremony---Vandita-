@@ -59,9 +59,12 @@ export const metadata: Metadata = {
     siteName: "Vandita Gokul's Puberty Ceremony",
     images: [
       {
-        url: "/images/og-share.jpg",
-        width: 500,
-        height: 580,
+        url: "https://vandita-gokul-puberty-ceremony.vercel.app/images/og-share.jpg",
+        secureUrl:
+          "https://vandita-gokul-puberty-ceremony.vercel.app/images/og-share.jpg",
+        type: "image/jpeg",
+        width: 600,
+        height: 670,
         alt: "Vandita Gokul's Puberty Ceremony — 22 December 2026",
       },
     ],
@@ -71,7 +74,9 @@ export const metadata: Metadata = {
     title: "Vandita Gokul's Puberty Ceremony",
     description:
       "Invited by N. Sudharma Devi • 22 December 2026 • 10:30 AM – 12:30 PM • The Story's, Pollachi",
-    images: ["/images/og-share.jpg"],
+    images: [
+      "https://vandita-gokul-puberty-ceremony.vercel.app/images/og-share.jpg",
+    ],
   },
 };
 
