@@ -63,8 +63,8 @@ export const metadata: Metadata = {
         secureUrl:
           "https://vandita-gokul-puberty-ceremony.vercel.app/images/og-share.jpg",
         type: "image/jpeg",
-        width: 600,
-        height: 670,
+        width: 800,
+        height: 600,
         alt: "Vandita Gokul's Puberty Ceremony — 22 December 2026",
       },
     ],

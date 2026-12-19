@@ -160,17 +160,6 @@ export function EventDetails() {
                 <p className="relative z-10 mt-2.5 font-serif text-xl sm:text-[22px] font-semibold text-[#49305F] leading-snug">
                   {col.value}
                 </p>
-
-                {/* Subtitle or Map Pill */}
-                {col.href ? (
-                  <span className="relative z-10 mt-3 inline-flex items-center rounded-full border border-[#49305F]/45 bg-[#FFFDF8] px-3.5 py-1 text-[11px] font-semibold text-[#49305F] transition-colors group-hover:bg-[#49305F] group-hover:text-[#FFFDF8]">
-                    {col.sub}
-                  </span>
-                ) : (
-                  <p className="relative z-10 mt-2 font-serif italic text-xs sm:text-sm text-[#49305F]/80">
-                    {col.sub}
-                  </p>
-                )}
               </div>
             );
 
