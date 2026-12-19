@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+:root {
+  --color-aqua: #A9E3E9;
+  --color-sky: #C8EAF2;
+  --color-lavender: #C9B8E8;
+  --color-violet: #8060B0;
+  --color-deep-purple: #49305F;
+  --color-botanical: #91B69A;
+  --color-ivory: #FFFDF8;
+  --color-gold: #C7A76A;
+}
+
+@theme inline {
+  --color-aqua: var(--color-aqua);
+  --color-sky: var(--color-sky);
+  --color-lavender: var(--color-lavender);
+  --color-violet: var(--color-violet);
+  --color-deep-purple: var(--color-deep-purple);
+  --color-botanical: var(--color-botanical);
+  --color-ivory: var(--color-ivory);
+  --color-gold: var(--color-gold);
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+  --font-script: var(--font-script), cursive;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #FFFDF8;
+  color: #49305F;
+}
+
+body {
+  background-color: #FFFDF8;
+  color: #49305F;
+  font-family: var(--font-manrope), system-ui, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Subtle ivory handmade paper grain texture */
+.paper-texture {
+  background-color: #FFFDF8;
+  background-image:
+    radial-gradient(circle at 20% 25%, rgba(200, 234, 242, 0.28) 0%, transparent 55%),
+    radial-gradient(circle at 80% 75%, rgba(201, 184, 232, 0.22) 0%, transparent 55%),
+    radial-gradient(rgba(199, 167, 106, 0.06) 1px, transparent 0);
+  background-size: 100% 100%, 100% 100%, 24px 24px;
+}
+
+/* Champagne gold hairline frame */
+.gold-hairline {
+  border: 1px solid rgba(199, 167, 106, 0.38);
+}
+
+.gold-hairline-strong {
+  border: 1px solid rgba(199, 167, 106, 0.62);
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FFFDF8;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(128, 96, 176, 0.32);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(128, 96, 176, 0.55);
+}
+
+@keyframes gentle-float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(1.5deg);
+  }
+}
+
+.animate-gentle-float {
+  animation: gentle-float 6s ease-in-out infinite;
+}
+
+@keyframes lamp-glow {
+  0%, 100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+.animate-lamp-glow {
+  animation: lamp-glow 3.4s ease-in-out infinite;
+}
